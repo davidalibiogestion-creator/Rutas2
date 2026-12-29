@@ -1,9 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+<base target="_top">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Reparto del día</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -261,8 +260,8 @@ var ln='';try{var L=('<!DOCTYPE html>\n'+document.documentElement.outerHTML).spl
 </script>
 <script>
 const HS='https:'+String.fromCharCode(47,47);
-const API_URL=HS+'script.google.com/macros/s/AKfycbyVqCgDmTs1fEU2EvYyBbot9_KoglJNb30xJQktaIuU1oSV5T9SovYH-DwepeDT8cBt/exec';
-let APP_URL=location.origin+location.pathname;
+let APP_URL='';
+const API_URL=APP_URL;
 const TKEY='reparto_token';
 const DK={2:'mar',3:'mie',4:'jue',5:'vie'},DN={mar:'Martes',mie:'Miércoles',jue:'Jueves',vie:'Viernes'},DAYS=['mar','mie','jue','vie'];
 const DCOL={mar:'--mar',mie:'--mie',jue:'--jue',vie:'--vie'};
@@ -545,7 +544,7 @@ $('s-jDays').addEventListener('change',()=>{S.jDays=[...document.querySelectorAl
 function logout(){try{localStorage.removeItem(TKEY)}catch(e){}location.reload()}
 $('logout').onclick=logout;
 function showLogin(msg){$('login').hidden=false;$('lmsg').textContent=msg||'';$('pin').focus()}
-async function enter(token){TOKEN=token;const t=new Date();cur=isDel(t)&&nowMin()<toMin('14:00')?t:stepDel(t,1);
+async function enter(token){TOKEN=token;if(!APP_URL){try{APP_URL=await run('appUrl')}catch(e){}}const t=new Date();cur=isDel(t)&&nowMin()<toMin('14:00')?t:stepDel(t,1);
   try{const r=await api('repGet',iso(cur));$('login').hidden=true;ROLE=r.role;sent.cfg=r.cfg;CFG=JSON.parse(r.cfg);fix();sent.day=r.day&&r.day.json||'';DAY=sent.day?JSON.parse(sent.day):{};
     applyRole();status(canEdit()?'Conectado':'Solo consulta','ok');render();
     setInterval(()=>{if(!document.hidden)pull()},30000);setInterval(()=>{if(!document.hidden&&CFG)renderRoutes()},60000);
